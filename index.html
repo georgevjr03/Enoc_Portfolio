@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese — Developer Portfolio · ENOC Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fa;--white:#ffffff;--dark:#0d1117;--panel:#eef2f7;
+  --green:#005C35;--green2:#007A46;--green3:#00a85a;--light-green:#e8f5ee;
+  --gold:#c8960c;--text:#1a2e22;--muted:#6b8877;--border:#d0ddd7;
+  --sg:'Space Grotesk',sans-serif;--fira:'Fira Code',monospace;--play:'Playfair Display',serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sg);overflow-x:hidden}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(0,92,53,.97);backdrop-filter:blur(12px)}
+.nav-l{font-family:var(--fira);font-size:14px;color:#fff;letter-spacing:1px}.nav-l span{color:#ffd700}
+.nav-links{display:flex;gap:28px}.nav-links a{font-family:var(--fira);font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.55);text-decoration:none;text-transform:uppercase;transition:color .2s}.nav-links a:hover{color:#fff}
+.nav-badge{font-family:var(--fira);font-size:10px;letter-spacing:2px;padding:4px 12px;border:1px solid rgba(255,215,0,.4);color:#ffd700;background:rgba(255,215,0,.06)}
+
+/* HERO - dark green split */
+#hero{min-height:100vh;background:var(--dark);display:flex;align-items:center;padding-top:60px;position:relative;overflow:hidden}
+.hero-noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none}
+.hero-accent{position:absolute;right:0;top:0;bottom:0;width:45%;background:linear-gradient(135deg,rgba(0,92,53,.2) 0%,rgba(0,122,70,.08) 100%);border-left:1px solid rgba(0,92,53,.3)}
+.hero-inner{max-width:1200px;margin:0 auto;padding:80px 48px;position:relative;z-index:2;width:100%}
+.h-eyebrow{font-family:var(--fira);font-size:11px;letter-spacing:4px;color:var(--green3);text-transform:uppercase;margin-bottom:22px;opacity:0;animation:fu .7s ease both}
+.h-name{font-family:var(--sg);font-size:clamp(48px,6vw,88px);font-weight:700;color:#fff;line-height:1;margin-bottom:10px;opacity:0;animation:fu .7s .1s ease both}
+.h-name .hl{color:var(--green3)}
+.h-role{font-family:var(--play);font-size:clamp(16px,2vw,24px);font-style:italic;color:rgba(255,255,255,.45);margin-bottom:36px;opacity:0;animation:fu .7s .2s ease both}
+.h-bio{font-family:var(--sg);font-size:16px;font-weight:300;line-height:1.85;color:rgba(255,255,255,.65);max-width:580px;margin-bottom:44px;opacity:0;animation:fu .7s .3s ease both}
+.h-bio strong{color:#fff;font-weight:500}
+.h-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fu .7s .4s ease both}
+.ba{padding:12px 28px;background:var(--green);color:#fff;font-family:var(--fira);font-size:11px;letter-spacing:2px;text-decoration:none;text-transform:uppercase;transition:background .2s,transform .2s;display:inline-block}.ba:hover{background:var(--green2);transform:translateY(-2px)}
+.bb{padding:12px 28px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);font-family:var(--fira);font-size:11px;letter-spacing:2px;text-decoration:none;text-transform:uppercase;transition:all .2s;display:inline-block}.bb:hover{border-color:var(--green3);color:var(--green3);transform:translateY(-2px)}
+.h-code{position:absolute;right:80px;top:50%;transform:translateY(-50%);opacity:0;animation:fu .7s .5s ease both}
+.code-window{background:#0d1117;border:1px solid rgba(0,92,53,.4);padding:28px 32px;font-family:var(--fira);font-size:13px;line-height:1.9;min-width:380px;position:relative}
+.code-window::before{content:'● ● ●';position:absolute;top:10px;left:16px;font-size:10px;color:rgba(255,255,255,.2);letter-spacing:4px}
+.code-line{display:flex;gap:16px}.ln{color:rgba(255,255,255,.2);user-select:none;width:16px}
+.kw{color:#ff7b72}.fn2{color:#d2a8ff}.str{color:#a5d6ff}.cmt{color:#8b949e}.op{color:#ffa657}.var{color:#79c0ff}
+
+/* SECTIONS */
+.sec{max-width:1200px;margin:0 auto;padding:90px 48px}
+.s-tag{font-family:var(--fira);font-size:10px;letter-spacing:4px;color:var(--green2);text-transform:uppercase;margin-bottom:12px}
+.s-title{font-family:var(--sg);font-size:clamp(30px,4vw,52px);font-weight:700;color:var(--dark);margin-bottom:52px;line-height:1.05}
+.s-title em{font-family:var(--play);font-style:italic;font-weight:400;color:var(--muted)}
+
+/* SKILLS - tech grid */
+#skills{background:var(--dark)}
+.skills-inner{max-width:1200px;margin:0 auto;padding:90px 48px}
+.skills-inner .s-title{color:#fff}
+.lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.lang-card{background:rgba(255,255,255,.04);border:1px solid rgba(0,92,53,.3);padding:22px;position:relative;transition:border-color .3s,background .3s}
+.lang-card:hover{border-color:var(--green3);background:rgba(0,92,53,.08)}
+.lang-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--green3);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.lang-card:hover::before{transform:scaleX(1)}
+.lc-name{font-family:var(--sg);font-size:18px;font-weight:700;color:#fff;margin-bottom:4px}
+.lc-type{font-family:var(--fira);font-size:9px;letter-spacing:2px;color:var(--green3);text-transform:uppercase;margin-bottom:12px}
+.lc-use{font-family:var(--sg);font-size:13px;color:rgba(255,255,255,.5);font-weight:300}
+.lc-bar{height:2px;background:rgba(255,255,255,.1);margin-top:14px;border-radius:1px}
+.lc-fill{height:100%;background:var(--green3);border-radius:1px;width:0;transition:width 1.2s ease}
+.tools-row{display:flex;flex-wrap:wrap;gap:10px}
+.tool-chip{padding:6px 14px;border:1px solid rgba(255,255,255,.1);font-family:var(--fira);font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.5);transition:all .2s}
+.tool-chip:hover{border-color:var(--green3);color:var(--green3)}
+
+/* EXPERIENCE */
+.tl{padding-left:40px;position:relative}
+.tl::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,var(--green),var(--border),transparent)}
+.tli{position:relative;margin-bottom:44px;opacity:0;transform:translateX(-16px);transition:opacity .55s ease,transform .55s ease}
+.tli.vis{opacity:1;transform:translateX(0)}
+.tl-dot{position:absolute;left:-44px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--green2);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--green)}
+.tl-d{font-family:var(--fira);font-size:10px;letter-spacing:2px;color:var(--green2);margin-bottom:6px;text-transform:uppercase}
+.tl-r{font-family:var(--sg);font-size:19px;font-weight:600;color:var(--dark);margin-bottom:4px}
+.tl-c{font-family:var(--sg);font-size:15px;color:var(--muted);margin-bottom:12px}
+.tl-p{font-family:var(--sg);font-size:14px;line-height:1.75;color:var(--text);font-weight:300;max-width:680px}
+.tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.ttag{padding:3px 10px;border:1px solid var(--border);font-family:var(--fira);font-size:9px;letter-spacing:1.5px;color:var(--muted)}
+
+/* PROJECTS */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pc{background:var(--white);border:1px solid var(--border);padding:28px;position:relative;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease,box-shadow .3s;border-top:3px solid transparent}
+.pc.vis{opacity:1;transform:translateY(0)}.pc:hover{box-shadow:0 6px 28px rgba(0,92,53,.1);border-top-color:var(--green)}
+.pc-n{font-family:var(--fira);font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:14px}
+.pc-t{font-family:var(--sg);font-size:16px;font-weight:600;color:var(--dark);margin-bottom:10px;line-height:1.3}
+.pc-d{font-family:var(--sg);font-size:13px;line-height:1.7;color:var(--text);font-weight:300;margin-bottom:16px}
+.pc-tech{display:flex;flex-wrap:wrap;gap:5px}.pc-tag{font-family:var(--fira);font-size:9px;padding:2px 8px;background:var(--light-green);border:1px solid rgba(0,92,53,.2);color:var(--green)}
+
+/* CODE DEMO */
+#code-demo{background:var(--dark);padding:0}
+.cd-inner{max-width:1200px;margin:0 auto;padding:90px 48px}
+.cd-inner .s-title{color:#fff;margin-bottom:8px}
+.cd-explain{font-family:var(--sg);font-size:14px;color:rgba(255,255,255,.45);margin-bottom:36px}
+.cd-tabs{display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:24px}
+.cd-tab{padding:10px 20px;font-family:var(--fira);font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.4);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.cd-tab.active{color:var(--green3);border-bottom-color:var(--green3)}
+.cd-content{display:none;background:#0d1117;border:1px solid rgba(0,92,53,.3);padding:28px;font-family:var(--fira);font-size:12px;line-height:1.9;overflow-x:auto}
+.cd-content.active{display:block}
+.kw{color:#ff7b72}.fn2{color:#d2a8ff}.str{color:#a5d6ff}.cmt{color:#8b949e}.op{color:#ffa657}.var2{color:#79c0ff}.num{color:#79c0ff}
+
+/* ABOUT */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-body{font-family:var(--sg);font-size:16px;line-height:1.85;color:var(--text);font-weight:300}
+.about-body strong{color:var(--dark);font-weight:600}
+.about-body + .about-body{margin-top:20px}
+.info-rows{padding-top:8px}
+.ir{display:flex;border-bottom:1px solid var(--border);padding:14px 0}
+.ir-l{font-family:var(--fira);font-size:9px;letter-spacing:2px;color:var(--muted);width:120px;flex-shrink:0;text-transform:uppercase;padding-top:3px}
+.ir-v{font-family:var(--sg);font-size:16px;color:var(--text)}.ir-v a{color:var(--green2);text-decoration:none}.ir-v a:hover{text-decoration:underline}
+.cert-list{margin-top:24px;list-style:none}
+.cert-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-family:var(--sg);font-size:14px;color:var(--text)}
+.cert-item::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green2);flex-shrink:0}
+
+/* CONTACT */
+#contact{background:var(--green);padding:90px 48px;text-align:center}
+.ct-title{font-family:var(--sg);font-size:clamp(32px,4vw,60px);font-weight:700;color:#fff;margin-bottom:16px}
+.ct-sub{font-family:var(--play);font-size:18px;font-style:italic;color:rgba(255,255,255,.65);margin-bottom:48px}
+.ct-row{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-bottom:40px}
+.ct-l{font-family:var(--fira);font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:6px}
+.ct-v{font-family:var(--sg);font-size:17px;color:#fff}.ct-v a{color:#fff;text-decoration:none;transition:opacity .2s}.ct-v a:hover{opacity:.75}
+
+footer{background:var(--dark);padding:22px 48px;display:flex;justify-content:space-between;align-items:center}
+.fn{font-family:var(--sg);font-size:13px;font-weight:600;letter-spacing:1px;color:rgba(255,255,255,.35)}
+.fc{font-family:var(--fira);font-size:10px;color:rgba(255,255,255,.2)}
+
+@media(max-width:900px){
+  nav{padding:0 20px}.nav-links{display:none}.h-code{display:none}
+  #hero{padding-top:60px}.hero-inner{padding:60px 24px}
+  .pg{grid-template-columns:1fr}.lang-grid{grid-template-columns:1fr 1fr}
+  .about-split{grid-template-columns:1fr}
+  .sec,.skills-inner,.cd-inner{padding:60px 20px}#contact{padding:60px 20px}footer{padding:20px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-l">GV<span>.</span>DEV</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#code-demo">Code</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-badge">ENOC APPLICATION</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-inner">
+    <div class="h-eyebrow">Software Developer · ENOC Application · Dubai, UAE</div>
+    <div class="h-name">George<br><span class="hl">Varughese.</span></div>
+    <div class="h-role">Code is how I solve problems I can't solve any other way.</div>
+    <div class="h-bio">
+      I build <strong>production software across Python, Swift, Kotlin, JavaScript, and SQL</strong>. Since graduating with my B.Tech in Computer Science, I have shipped an AI system at an MIT startup, rebuilt a live enterprise database in Saudi Arabia solo, built iOS and Android applications for real users, and deployed a full-stack React.js chat app from scratch. I pick up new languages fast — not because I have to, but because I find them genuinely interesting.
+    </div>
+    <div class="h-btns">
+      <a href="#projects" class="ba">View My Projects</a>
+      <a href="#contact" class="bb">Get In Touch</a>
+    </div>
+  </div>
+  <div class="h-code">
+    <div class="code-window">
+      <br>
+      <div class="code-line"><span class="ln">1</span><span><span class="kw">class</span> <span class="fn2">George</span>:</span></div>
+      <div class="code-line"><span class="ln">2</span><span>  languages = [<span class="str">"Python"</span>, <span class="str">"Swift"</span>,</span></div>
+      <div class="code-line"><span class="ln">3</span><span>               <span class="str">"Kotlin"</span>, <span class="str">"JavaScript"</span>]</span></div>
+      <div class="code-line"><span class="ln">4</span><span>  certified  = <span class="str">"AWS Cloud Practitioner"</span></span></div>
+      <div class="code-line"><span class="ln">5</span><span>  learning   = <span class="str">"always"</span></span></div>
+      <div class="code-line"><span class="ln">6</span><span></span></div>
+      <div class="code-line"><span class="ln">7</span><span>  <span class="kw">def</span> <span class="fn2">solve</span>(self, problem):</span></div>
+      <div class="code-line"><span class="ln">8</span><span>    <span class="cmt"># reach for code first</span></span></div>
+      <div class="code-line"><span class="ln">9</span><span>    <span class="kw">return</span> self.<span class="fn2">build</span>(problem)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--dark);padding:0">
+  <div class="skills-inner">
+    <div class="s-tag" style="color:var(--green3)">// Technical Skills</div>
+    <div class="s-title" style="color:#fff;margin-bottom:36px">Languages I <em style="color:rgba(255,255,255,.4)">Build With</em></div>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <div class="lc-name">Python</div>
+        <div class="lc-type">Primary Language</div>
+        <div class="lc-use">AI systems, ML models, data pipelines, Graph RAG, OpenCV, automation</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="95"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lc-name">Swift</div>
+        <div class="lc-type">iOS Development</div>
+        <div class="lc-use">SwiftUI, ARKit, PoseNet ML integration, Uber clone, production apps</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="85"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lc-name">JavaScript</div>
+        <div class="lc-type">Full-Stack / React</div>
+        <div class="lc-use">React.js frontend, MongoDB backend, real-time chat app, interactive dashboards</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="80"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lc-name">Kotlin</div>
+        <div class="lc-type">Android / BLE</div>
+        <div class="lc-use">Android apps, BLE peripheral integration, NLP Alexa skill, JSON NLU schemas</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="75"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lc-name">SQL</div>
+        <div class="lc-type">Database</div>
+        <div class="lc-use">Data analysis, enterprise database queries, pipeline debugging, reporting</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="78"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lc-name">Flutter</div>
+        <div class="lc-type">Cross-Platform</div>
+        <div class="lc-use">Dart + Flutter for college community app with Firebase real-time integration</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="65"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lc-name">Java</div>
+        <div class="lc-type">Enterprise / OOP</div>
+        <div class="lc-use">University coursework, OOP principles, enterprise application patterns</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="70"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lc-name">MERN</div>
+        <div class="lc-type">Full-Stack Stack</div>
+        <div class="lc-use">MongoDB, Express, React, Node — complete stack for web application delivery</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="72"></div></div>
+      </div>
+    </div>
+    <div class="tools-row">
+      <span class="tool-chip">AWS CERTIFIED</span><span class="tool-chip">GIT & GITHUB</span><span class="tool-chip">FIREBASE</span><span class="tool-chip">MONGODB</span><span class="tool-chip">REST APIs</span><span class="tool-chip">ARKIT</span><span class="tool-chip">OPENCV</span><span class="tool-chip">ROS / SLAM</span><span class="tool-chip">POWER BI</span><span class="tool-chip">AZURE DEVOPS</span><span class="tool-chip">JIRA</span><span class="tool-chip">LINUX</span><span class="tool-chip">DOCKER BASICS</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div id="experience" class="sec">
+  <div class="s-tag">// Experience</div>
+  <div class="s-title">Where I've <em>Shipped Code</em></div>
+  <div class="tl">
+    <div class="tli">
+      <div class="tl-dot"></div>
+      <div class="tl-d">May 2025 – Present</div>
+      <div class="tl-r">Technical Staff Member — Applications & Systems</div>
+      <div class="tl-c">Reach Group · Dubai, UAE</div>
+      <div class="tl-p">Developed and maintained web and mobile applications for enterprise government clients — contributing across frontend and backend systems. Built data integration pipelines linking multiple business databases, generating operational dashboards that reduced reporting overhead by 40%. Documented SOPs and system procedures to maintain a team knowledge base. Managed concurrent development workstreams across UAE and Saudi Arabia, always delivered on time.</div>
+      <div class="tl-tags"><span class="ttag">PYTHON</span><span class="ttag">POWER BI</span><span class="ttag">DATA PIPELINES</span><span class="ttag">DOCUMENTATION</span><span class="ttag">UAE/KSA</span></div>
+    </div>
+    <div class="tli">
+      <div class="tl-dot"></div>
+      <div class="tl-d">Oct 2025 – Present</div>
+      <div class="tl-r">Critical Systems Support Engineer</div>
+      <div class="tl-c">Emdad Human Resources Company · Riyadh, KSA (Remote)</div>
+      <div class="tl-p">Sole engineer on a live enterprise system failure — 500+ active records, zero documentation, zero tolerance for data loss. Diagnosed root cause, rebuilt the application end-to-end, restored full operational integrity in 6 weeks. Applied strict change control across development and production environments. Produced comprehensive deployment documentation and handover materials to professional standard.</div>
+      <div class="tl-tags"><span class="ttag">PYTHON</span><span class="ttag">CHANGE CONTROL</span><span class="ttag">DOCUMENTATION</span><span class="ttag">SOLO DELIVERY</span></div>
+    </div>
+    <div class="tli">
+      <div class="tl-dot"></div>
+      <div class="tl-d">Jun 2024 – Apr 2025</div>
+      <div class="tl-r">AI Systems Engineer Intern</div>
+      <div class="tl-c">Maura (MIT-Founded Startup) · UAE (Hybrid)</div>
+      <div class="tl-p">Built and deployed production AI systems including Graph RAG and novel ML models — writing efficient, tested Python to specification with no prior codebase. One of the first engineers working on Graph RAG technology, building an AI task manager before the technique was widely adopted. Peer-reviewed code within a US-standard engineering team; all systems shipped to production and used by real end users.</div>
+      <div class="tl-tags"><span class="ttag">PYTHON</span><span class="ttag">GRAPH RAG</span><span class="ttag">ML</span><span class="ttag">PEER REVIEW</span><span class="ttag">PRODUCTION</span></div>
+    </div>
+    <div class="tli">
+      <div class="tl-dot"></div>
+      <div class="tl-d">Aug 2023 – Jun 2024</div>
+      <div class="tl-r">Software Developer</div>
+      <div class="tl-c">Chamberly AB · Stockholm, Sweden (Remote)</div>
+      <div class="tl-p">iOS application in Swift / SwiftUI — PoseNet ML for body measurement, ARKit integration, Firebase real-time data. Cross-functional international team; peer code reviews and quality checks. App deployed to real users through full UAT and production cycle.</div>
+      <div class="tl-tags"><span class="ttag">SWIFT</span><span class="ttag">SWIFTUI</span><span class="ttag">ARKIT</span><span class="ttag">FIREBASE</span><span class="ttag">POSENET</span></div>
+    </div>
+    <div class="tli">
+      <div class="tl-dot"></div>
+      <div class="tl-d">Jul 2023 – Dec 2023</div>
+      <div class="tl-r">iOS Developer Intern</div>
+      <div class="tl-c">Variant Labs · California, USA (Remote)</div>
+      <div class="tl-p">SwiftUI screens from Figma design specifications in a US engineering team. Customer-facing responsibilities during UAT and deployment phases. Introduced to professional-grade code quality standards and change management practices.</div>
+      <div class="tl-tags"><span class="ttag">SWIFTUI</span><span class="ttag">FIGMA</span><span class="ttag">iOS</span><span class="ttag">UAT</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects" class="sec" style="padding-top:0">
+  <div class="s-tag">// Projects</div>
+  <div class="s-title">What I've <em>Built</em></div>
+  <div class="pg">
+    <div class="pc">
+      <div class="pc-n">001</div><div class="pc-t">Interactive Chat Web App</div>
+      <div class="pc-d">Full-stack real-time chat application. React.js frontend, MongoDB backend, user profile pictures via React libraries. Complete end-to-end production deployment — frontend, backend, database.</div>
+      <div class="pc-tech"><span class="pc-tag">REACT.JS</span><span class="pc-tag">MONGODB</span><span class="pc-tag">NODE.JS</span><span class="pc-tag">FULL-STACK</span></div>
+    </div>
+    <div class="pc">
+      <div class="pc-n">002</div><div class="pc-t">Face Recognition Attendance System</div>
+      <div class="pc-d">Python + OpenCV + Firebase. Real-time face detection, ML-based identity matching, live attendance tracking. Complete pipeline from sensor input to database — production-grade code quality.</div>
+      <div class="pc-tech"><span class="pc-tag">PYTHON</span><span class="pc-tag">OPENCV</span><span class="pc-tag">ML</span><span class="pc-tag">FIREBASE</span></div>
+    </div>
+    <div class="pc">
+      <div class="pc-n">003</div><div class="pc-t">Graph RAG Task Manager</div>
+      <div class="pc-d">Production AI system at Maura. Graph-based retrieval over enterprise data — built before Graph RAG was a widely-known technique. Shipped to production and used by real end users.</div>
+      <div class="pc-tech"><span class="pc-tag">PYTHON</span><span class="pc-tag">GRAPH RAG</span><span class="pc-tag">LLM</span><span class="pc-tag">PRODUCTION</span></div>
+    </div>
+    <div class="pc">
+      <div class="pc-n">004</div><div class="pc-t">Uber Clone — iOS</div>
+      <div class="pc-d">Full Uber replica in SwiftUI: route generation, pricing models, customised local search completer, matching the real Uber UI with MapKit integration and fare estimation logic.</div>
+      <div class="pc-tech"><span class="pc-tag">SWIFT</span><span class="pc-tag">SWIFTUI</span><span class="pc-tag">MAPKIT</span><span class="pc-tag">iOS</span></div>
+    </div>
+    <div class="pc">
+      <div class="pc-n">005</div><div class="pc-t">SLAM Robotics Simulation</div>
+      <div class="pc-d">ROS + Gazebo + LiDAR. SLAM algorithm for autonomous path planning through obstacle environments. Sensor fusion between LiDAR camera and IMU — applied ML and 3D sensing research.</div>
+      <div class="pc-tech"><span class="pc-tag">PYTHON</span><span class="pc-tag">ROS</span><span class="pc-tag">SLAM</span><span class="pc-tag">LIDAR</span></div>
+    </div>
+    <div class="pc">
+      <div class="pc-n">006</div><div class="pc-t">Fruit Detection & Grading App</div>
+      <div class="pc-d">Custom ML model detecting blemishes, texture accuracy, grade, shape, and location. Full UI built to client specifications with real-time inference pipeline — end-to-end custom model development.</div>
+      <div class="pc-tech"><span class="pc-tag">PYTHON</span><span class="pc-tag">CUSTOM ML</span><span class="pc-tag">COMPUTER VISION</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CODE DEMO -->
+<section id="code-demo" style="background:var(--dark);padding:0">
+  <div class="cd-inner">
+    <div class="s-tag" style="color:var(--green3)">// Code Samples</div>
+    <div class="s-title" style="color:#fff;margin-bottom:8px">Real <em style="color:rgba(255,255,255,.4)">Code I Write</em></div>
+    <div class="cd-explain">Snippets from my actual projects — demonstrating the code quality, documentation, and style I bring to every development task.</div>
+    <div class="cd-tabs">
+      <div class="cd-tab active" onclick="showTab('py')">Python</div>
+      <div class="cd-tab" onclick="showTab('swift')">Swift</div>
+      <div class="cd-tab" onclick="showTab('js')">JavaScript</div>
+      <div class="cd-tab" onclick="showTab('kotlin')">Kotlin</div>
+    </div>
+    <div id="tab-py" class="cd-content active">
+<pre><span class="cmt"># Face Recognition Attendance System — George Varughese</span>
+<span class="kw">import</span> <span class="var2">cv2</span>, <span class="var2">cvzone</span>, <span class="var2">face_recognition</span>
+<span class="kw">import</span> <span class="var2">firebase_admin</span> <span class="kw">as</span> <span class="var2">fb</span>
+
+<span class="kw">class</span> <span class="fn2">AttendanceEngine</span>:
+    <span class="str">"""Real-time biometric attendance via facial recognition."""</span>
+
+    <span class="kw">def</span> <span class="fn2">__init__</span>(self, db_ref: str):
+        self.db   = fb.<span class="fn2">db</span>().<span class="fn2">reference</span>(db_ref)
+        self.cam  = cv2.<span class="fn2">VideoCapture</span>(<span class="num">0</span>)
+        self.known = self.<span class="fn2">_load_encodings</span>()
+
+    <span class="kw">def</span> <span class="fn2">_load_encodings</span>(self) -> list:
+        <span class="cmt"># Pull known faces from Firebase storage</span>
+        records = self.db.<span class="fn2">get</span>()
+        <span class="kw">return</span> [face_recognition.<span class="fn2">face_encodings</span>(r[<span class="str">"img"</span>])[<span class="num">0</span>]
+                <span class="kw">for</span> r <span class="kw">in</span> records.<span class="fn2">values</span>()]
+
+    <span class="kw">def</span> <span class="fn2">mark</span>(self, employee_id: str) -> bool:
+        <span class="cmt"># Write attendance with timestamp, idempotent</span>
+        ref = self.db.<span class="fn2">child</span>(employee_id)
+        <span class="kw">if not</span> ref.<span class="fn2">get</span>().<span class="fn2">get</span>(<span class="str">"marked_today"</span>):
+            ref.<span class="fn2">update</span>({<span class="str">"marked_today"</span>: <span class="kw">True</span>,
+                        <span class="str">"timestamp"</span>: fb.<span class="fn2">SERVER_TIMESTAMP</span>})
+            <span class="kw">return</span> <span class="kw">True</span>
+        <span class="kw">return</span> <span class="kw">False</span></pre>
+    </div>
+    <div id="tab-swift" class="cd-content">
+<pre><span class="cmt">// Uber Clone — Route + Pricing Model · George Varughese</span>
+<span class="kw">import</span> <span class="var2">MapKit</span>, <span class="var2">SwiftUI</span>
+
+<span class="kw">struct</span> <span class="fn2">RouteEngine</span> {
+    <span class="kw">private let</span> baseRate: Double = <span class="num">1.80</span>  <span class="cmt">// AED per km</span>
+    <span class="kw">private let</span> surgeThreshold = <span class="num">0.85</span>   <span class="cmt">// demand ratio</span>
+
+    <span class="kw">func</span> <span class="fn2">calculateFare</span>(
+        origin: CLLocationCoordinate2D,
+        dest:   CLLocationCoordinate2D,
+        demand: Double
+    ) <span class="kw">async throws</span> -> <span class="fn2">FareEstimate</span> {
+        <span class="kw">let</span> distance = <span class="kw">try await</span> <span class="fn2">routeDistance</span>(from: origin, to: dest)
+        <span class="kw">let</span> surge    = demand > surgeThreshold ? <span class="num">1.4</span> : <span class="num">1.0</span>
+        <span class="kw">let</span> fare     = distance * baseRate * surge
+
+        <span class="kw">return</span> <span class="fn2">FareEstimate</span>(
+            base:      fare,
+            surge:     surge,
+            eta:       <span class="kw">try await</span> <span class="fn2">estimateETA</span>(from: origin, to: dest),
+            breakdown: <span class="fn2">FareBreakdown</span>(distance: distance, rate: baseRate)
+        )
+    }
+}</pre>
+    </div>
+    <div id="tab-js" class="cd-content">
+<pre><span class="cmt">// Chat Web App — Real-Time Message Handler · George Varughese</span>
+<span class="kw">import</span> { <span class="var2">useState</span>, <span class="var2">useEffect</span> } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { <span class="var2">io</span> } <span class="kw">from</span> <span class="str">'socket.io-client'</span>
+
+<span class="kw">const</span> <span class="fn2">useChatRoom</span> = (roomId: <span class="var2">string</span>) => {
+    <span class="kw">const</span> [messages, setMessages] = <span class="fn2">useState</span>([])
+    <span class="kw">const</span> [socket,   setSocket]   = <span class="fn2">useState</span>(<span class="kw">null</span>)
+
+    <span class="fn2">useEffect</span>(() => {
+        <span class="kw">const</span> s = <span class="fn2">io</span>(<span class="str">`/room/${roomId}`</span>, { transports: [<span class="str">'websocket'</span>] })
+
+        s.<span class="fn2">on</span>(<span class="str">'message'</span>, msg => {
+            setMessages(prev => [...prev,
+                { ...msg, timestamp: <span class="kw">new</span> <span class="fn2">Date</span>() }
+            ])
+        })
+
+        s.<span class="fn2">on</span>(<span class="str">'error'</span>, err => <span class="var2">console</span>.<span class="fn2">error</span>(<span class="str">'Socket error:'</span>, err))
+        setSocket(s)
+        <span class="kw">return</span> () => s.<span class="fn2">disconnect</span>()
+    }, [roomId])
+
+    <span class="kw">const</span> <span class="fn2">send</span> = (text: <span class="var2">string</span>) =>
+        socket?.<span class="fn2">emit</span>(<span class="str">'message'</span>, { text, sender: <span class="str">'me'</span> })
+
+    <span class="kw">return</span> { messages, send }
+}</pre>
+    </div>
+    <div id="tab-kotlin" class="cd-content">
+<pre><span class="cmt">// BLE Peripheral Integration — Linumiz · George Varughese</span>
+<span class="kw">class</span> <span class="fn2">BleManager</span>(context: <span class="var2">Context</span>) {
+
+    <span class="kw">private val</span> adapter = BluetoothAdapter.<span class="fn2">getDefaultAdapter</span>()
+    <span class="kw">private var</span> gatt: BluetoothGatt? = <span class="kw">null</span>
+
+    <span class="kw">fun</span> <span class="fn2">connect</span>(device: BluetoothDevice) {
+        gatt = device.<span class="fn2">connectGatt</span>(context, <span class="kw">false</span>, <span class="kw">object</span> : <span class="fn2">BluetoothGattCallback</span>() {
+            <span class="kw">override fun</span> <span class="fn2">onCharacteristicRead</span>(
+                gatt: BluetoothGatt,
+                char: BluetoothGattCharacteristic,
+                status: Int
+            ) {
+                <span class="kw">if</span> (status == GATT_SUCCESS) {
+                    <span class="kw">val</span> decoded = <span class="fn2">parseNluSchema</span>(char.value)
+                    <span class="fn2">onDataReceived</span>(decoded)    <span class="cmt">// push to UI</span>
+                }
+            }
+        })
+    }
+
+    <span class="kw">private fun</span> <span class="fn2">parseNluSchema</span>(raw: ByteArray): <span class="var2">NluCommand</span> =
+        <span class="var2">Gson</span>().<span class="fn2">fromJson</span>(String(raw), NluCommand::<span class="kw">class</span>.java)
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div id="about" class="sec">
+  <div class="s-tag">// About</div>
+  <div class="s-title">Beyond <em>the Code</em></div>
+  <div class="about-split">
+    <div>
+      <p class="about-body">I grew up in Dubai, went to school here, and built my first side projects here. My B.Tech at IIIT Kottayam gave me the fundamentals — OOP, DBMS, data structures, algorithms, networking — but the real education has been shipping real things for real users across multiple countries.</p>
+      <p class="about-body" style="margin-top:20px">I have worked professionally in <strong>UAE, Saudi Arabia, Sweden, and the USA</strong>. Every international role made me a better communicator and a better developer — because building software for someone who uses it differently than you expected is the best teacher there is.</p>
+      <p class="about-body" style="margin-top:20px">ENOC runs infrastructure that powers one of the most dynamic cities in the world. The idea of writing software that sits at the heart of that — mission-critical, enterprise-grade, maintained to the highest standards — is exactly the kind of work I want to do at the start of my career.</p>
+    </div>
+    <div>
+      <div class="info-rows">
+        <div class="ir"><div class="ir-l">Location</div><div class="ir-v">Dubai, UAE</div></div>
+        <div class="ir"><div class="ir-l">Email</div><div class="ir-v"><a href="mailto:georgevjr03@gmail.com">georgevjr03@gmail.com</a></div></div>
+        <div class="ir"><div class="ir-l">Phone</div><div class="ir-v">+971 50 938 2514</div></div>
+        <div class="ir"><div class="ir-l">GitHub</div><div class="ir-v"><a href="https://github.com/georgevjr03" target="_blank">georgevjr03</a></div></div>
+        <div class="ir"><div class="ir-l">Degree</div><div class="ir-v">B.Tech CS&E — IIIT Kottayam</div></div>
+        <div class="ir"><div class="ir-l">Visa</div><div class="ir-v">Own UAE Residence Visa</div></div>
+        <div class="ir"><div class="ir-l">Available</div><div class="ir-v" style="color:var(--green2)">Immediately</div></div>
+      </div>
+      <ul class="cert-list">
+        <li class="cert-item">AWS Certified Cloud Practitioner</li>
+        <li class="cert-item">Oxford ML Summer School — Univ. of Oxford</li>
+        <li class="cert-item">Harvard PAIR Global Leadership</li>
+        <li class="cert-item">Meta Android App Developer (Coursera)</li>
+        <li class="cert-item">Computer Vision Research — NIT Trichy</li>
+        <li class="cert-item">NCM Advanced Mathematics Programme</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="s-tag" style="color:rgba(255,255,255,.5);text-align:center">// Contact</div>
+  <div class="ct-title">Ready to Build.</div>
+  <div class="ct-sub">Available immediately · Dubai-based · Own UAE visa · No relocation needed</div>
+  <div class="ct-row">
+    <div><div class="ct-l">Email</div><div class="ct-v"><a href="mailto:georgevjr03@gmail.com">georgevjr03@gmail.com</a></div></div>
+    <div><div class="ct-l">Phone</div><div class="ct-v"><a href="tel:+971509382514">+971 50 938 2514</a></div></div>
+    <div><div class="ct-l">GitHub</div><div class="ct-v"><a href="https://github.com/georgevjr03" target="_blank">georgevjr03</a></div></div>
+    <div><div class="ct-l">Location</div><div class="ct-v">Dubai, UAE</div></div>
+  </div>
+  <a href="mailto:georgevjr03@gmail.com" class="ba" style="font-size:13px;padding:14px 32px">Send Me A Message</a>
+</div>
+
+<footer>
+  <div class="fn">GEORGE VARUGHESE</div>
+  <div class="fc">© 2026 · ENOC Developer Application · Built with genuine interest in the craft.</div>
+</footer>
+
+<script>
+// ── CODE TABS ──
+function showTab(id) {
+  document.querySelectorAll('.cd-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.cd-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── SKILL BARS ──
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.lc-fill').forEach(b => {
+        setTimeout(() => { b.style.width = b.dataset.w + '%'; }, 200);
+      });
+    }
+  });
+}, { threshold: .2 });
+const sk = document.getElementById('skills');
+if (sk) skillObs.observe(sk);
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver(e => {
+  e.forEach(x => { if (x.isIntersecting) x.target.classList.add('vis'); });
+}, { threshold: .12 });
+document.querySelectorAll('.tli, .pc').forEach((el, i) => {
+  el.style.transitionDelay = (i * .07) + 's';
+  obs.observe(el);
+});
+
+// ── SMOOTH NAV ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
